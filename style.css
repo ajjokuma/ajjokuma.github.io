@@ -557,140 +557,131 @@
     }
   }
   
-  /* NEWS WHITEBOARD */
+  /* NEWS PINBOARD */
 
-  .whiteboard {
-    position: relative;
+  .board {
+    --board-width: 100%;
     width: calc(100% - 2rem);
-    max-width: 30rem;
+    max-width: 60rem;
     margin: 60px auto 0;
-    padding: 28px 22px 34px;
-    background:
-      linear-gradient(135deg, hsla(0, 0%, 100%, 0.9), hsla(210, 20%, 97%, 0.9) 60%, hsl(0, 0%, 100%));
-    border: 10px solid hsl(210, 8%, 82%);
-    border-radius: 6px;
+    padding: 22px 20px 30px;
+    background: hsl(158, 38%, 20%);
+    border: 14px solid hsl(25, 45%, 38%);
+    border-radius: 3px;
     box-shadow:
-      inset 0 0 0 1px hsl(210, 8%, 70%),
-      inset 0 2px 10px hsla(210, 20%, 40%, 0.12),
-      0 10px 24px hsla(0, 0%, 0%, 0.12);
+      inset 0 0 0 2px hsl(25, 45%, 30%),
+      inset 0 0 24px hsla(0, 0%, 0%, 0.35),
+      0 10px 24px hsla(0, 0%, 0%, 0.18);
   }
 
-  .whiteboard__title {
-    font-family: 'Caveat', cursive;
-    font-size: 2.6rem;
+  .board__label {
+    margin: 0 0 22px;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--accentdark);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     text-align: center;
-    margin-block-end: 10px;
-    transform: rotate(-2deg);
+    color: hsl(150, 25%, 82%);
   }
 
-  .whiteboard .news__list {
+  .board__notes {
     list-style: none;
     margin: 0;
     padding: 0;
-    font-size: 0.95rem;
-    line-height: 1.4;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 30px 22px;
   }
 
-  .whiteboard .news__list li {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    padding-block: 8px;
-    border-bottom: 1px dashed hsl(210, 10%, 80%);
+  .note {
+    position: relative;
+    padding: 20px 18px 16px;
+    background: hsl(50, 95%, 82%);
+    border-radius: 3px;
+    box-shadow: 0 6px 12px hsla(0, 0%, 0%, 0.3);
+    color: hsl(30, 15%, 22%);
+    transform: rotate(-1.5deg);
   }
 
-  .whiteboard .news__list li:last-child {
-    border-bottom: none;
+  .note:nth-child(even) {
+    transform: rotate(1.5deg);
   }
 
-  .news__emoji {
-    flex: none;
-    width: 1.4em;
-    text-align: center;
+  .note:nth-child(3n) {
+    transform: rotate(-0.5deg);
   }
 
-  .whiteboard__magnet {
+  /* push pin */
+  .note::before {
+    content: "";
     position: absolute;
-    top: 8px;
-    width: 14px;
-    height: 14px;
+    top: -6px;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    translate: -50%;
     border-radius: 50%;
-    box-shadow: 0 2px 3px hsla(0, 0%, 0%, 0.3), inset -2px -2px 3px hsla(0, 0%, 0%, 0.2);
+    background: radial-gradient(circle at 35% 35%, hsl(4, 70%, 62%), hsl(4, 65%, 40%));
+    box-shadow: 0 2px 3px hsla(0, 0%, 0%, 0.4);
   }
 
-  .whiteboard__magnet--left {
-    left: 10px;
-    background: var(--accent);
+  .note__title {
+    margin: 0 0 8px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.05;
   }
 
-  .whiteboard__magnet--right {
-    right: 10px;
-    background: hsl(48, 95%, 58%);
+  .note__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
-  .whiteboard__tray {
-    position: absolute;
-    left: -10px;
-    right: -10px;
-    bottom: -20px;
-    height: 10px;
-    background: hsl(210, 8%, 72%);
-    border-radius: 0 0 4px 4px;
-    box-shadow: 0 4px 6px hsla(0, 0%, 0%, 0.15);
+  .note__link,
+  .note__link:visited {
+    color: var(--accentdark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
-  .whiteboard__marker,
-  .whiteboard__eraser {
-    position: absolute;
-    bottom: 7px;
-    height: 7px;
-    border-radius: 4px;
+  .note__link:hover,
+  .note__link:focus {
+    color: hsl(4, 65%, 40%);
   }
 
-  .whiteboard__marker {
-    width: 46px;
+  @media (min-width: 37.5em) {
+    .board {
+      width: calc(100% - 3.75rem);
+    }
   }
 
-  .whiteboard__marker--green {
-    left: 24px;
-    background: linear-gradient(to right, var(--accentdark) 22%, hsl(0, 0%, 96%) 22%);
-    border: 1px solid hsl(0, 0%, 75%);
-  }
-
-  .whiteboard__marker--yellow {
-    left: 78px;
-    background: linear-gradient(to right, hsl(48, 95%, 50%) 22%, hsl(0, 0%, 96%) 22%);
-    border: 1px solid hsl(0, 0%, 75%);
-  }
-
-  .whiteboard__eraser {
-    right: 24px;
-    width: 40px;
-    height: 11px;
-    background: linear-gradient(hsl(210, 25%, 30%) 55%, hsl(30, 20%, 85%) 55%);
-  }
-
-  /* Wide screens: pin the whiteboard to the right side of the page */
+  /* Wide screens: tall board pinned to the right edge, content stays centered */
   @media (min-width: 75em) {
-    body {
-      padding-right: 340px;
+    :root {
+      --board-w: clamp(230px, 19vw, 290px);
+      --container: min(60rem, calc(100vw - 2 * (var(--board-w) + 56px)));
     }
 
-    .whiteboard {
+    .board {
       position: fixed;
-      top: 110px;
-      right: 24px;
-      width: 290px;
-      max-height: calc(100vh - 150px);
-      overflow-y: auto;
+      top: 24px;
+      bottom: 24px;
+      right: 20px;
+      width: var(--board-w);
+      max-width: none;
       margin: 0;
+      padding: 22px 18px;
+      overflow-y: auto;
+      scrollbar-width: thin;
       z-index: 2;
     }
 
-    .whiteboard__tray {
-      display: none;
+    .board__notes {
+      grid-template-columns: 1fr;
+      gap: 30px;
     }
   }
 
