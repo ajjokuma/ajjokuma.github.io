@@ -604,7 +604,7 @@
     }
   }
 
-  /* Wide screens: pinned to the right side, content stays centered */
+  /* Wide screens: top-right of the page (scrolls away with the page), content stays centered */
   @media (min-width: 75em) {
     :root {
       --news-w: clamp(230px, 19vw, 290px);
@@ -612,15 +612,12 @@
     }
 
     .news {
-      position: fixed;
+      position: absolute;
       top: 130px;
       right: 24px;
       width: var(--news-w);
       max-width: none;
-      max-height: calc(100vh - 160px);
       margin: 0;
-      overflow-y: auto;
-      scrollbar-width: thin;
       font-size: 0.95rem;
       z-index: 2;
     }
