@@ -557,29 +557,30 @@
     }
   }
   
-  /* NEWS */
+  /* NEWS (in hero, under the picture) */
 
-  .news__wrapper {
-    padding-block: 80px;
+  .hero__news {
+    margin-block-start: 60px;
+    text-align: left;
   }
 
   .news__headline {
-    text-align: center;
-    margin-block-end: 40px;
+    margin-block-end: 16px;
   }
 
   .news__list {
     list-style: none;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
-    max-width: 44rem;
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   .news__list li {
     display: flex;
-    gap: 14px;
+    gap: 10px;
     align-items: baseline;
-    padding-block: 14px;
+    padding-block: 9px;
     border-bottom: 1px solid hsl(0, 0%, 88%);
   }
 
@@ -589,8 +590,34 @@
 
   .news__emoji {
     flex: none;
-    width: 1.6em;
+    width: 1.4em;
     text-align: center;
+  }
+
+  @media (min-width: 37.5em) {
+    .hero__content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(42vw, 445px);
+      grid-template-areas:
+        "text pic"
+        "text news";
+      column-gap: 30px;
+      align-items: start;
+    }
+
+    .hero__content picture {
+      grid-area: pic;
+    }
+
+    .hero__text {
+      grid-area: text;
+      margin-right: 0;
+    }
+
+    .hero__news {
+      grid-area: news;
+      margin-block-start: 24px;
+    }
   }
 
   /* PROJECTS */
