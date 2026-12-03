@@ -635,10 +635,9 @@
 
   .note__title {
     margin: 0 0 8px;
-    font-family: 'Caveat', cursive;
-    font-size: 1.75rem;
+    font-size: 1.125rem;
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.2;
   }
 
   .note__text {
