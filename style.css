@@ -557,6 +557,42 @@
     }
   }
   
+  /* NEWS */
+
+  .news__wrapper {
+    padding-block: 80px;
+  }
+
+  .news__headline {
+    text-align: center;
+    margin-block-end: 40px;
+  }
+
+  .news__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 44rem;
+  }
+
+  .news__list li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding-block: 14px;
+    border-bottom: 1px solid hsl(0, 0%, 88%);
+  }
+
+  .news__list li:last-child {
+    border-bottom: none;
+  }
+
+  .news__emoji {
+    flex: none;
+    width: 1.6em;
+    text-align: center;
+  }
+
   /* PROJECTS */
   
   .projects__wrapper {
