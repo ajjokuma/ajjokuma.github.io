@@ -279,11 +279,15 @@
   
   .hero__image {
     position: absolute;
-    top: 0;
+    top: 40px;
     left: 50%;
     translate: -50%;
     width: 174px;
     height: auto;
+    /* crop the blank space above the drawing */
+    aspect-ratio: 780 / 730;
+    object-fit: cover;
+    object-position: bottom;
   }
   
   .hero__rings {
@@ -306,7 +310,7 @@
   .hero__text {
     position: relative;
     text-align: center;
-    margin-block-start: 280px;
+    margin-block-start: 115px;
   }
   
   .hero__headline {
@@ -387,7 +391,7 @@
   
     .hero__content {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
     }
   
     .hero__content picture {
@@ -400,6 +404,8 @@
       max-width: 445px;
       /* width: 322px; */
       height: auto;
+      aspect-ratio: 780 / 530;
+      top: 0;
       left: auto;
       right: 0;
       translate: 0;
